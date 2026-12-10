@@ -379,9 +379,7 @@ function compute(d){
   const wins = {}; awards.forEach(a => { if (a.winner) (wins[a.winner] = wins[a.winner] || []).push(a); });
   const people = Object.entries(byPerson).map(([name,p]) => ({name, ...p, wins:wins[name] || []})).sort((x,y) => y.total - x.total || x.name.localeCompare(y.name));
   const voted = new Set(d.voters.map(norm));
-  return { raw:d, awards, people, totalVotes:d.votes.length,
-           voted: d.staff.filter(n => voted.has(norm(n))), notVoted: d.staff.filter(n => !voted.has(norm(n))),
-           decided: awards.filter(a => a.winner).length, ties: awards.filter(a => a.tie && !a.chiefs).length };
+      return {...a, tier: String(a.tier).replace(/CEO\s*\/\s*Sozo Creed Awards?/i, 'CEO Awards'), color:COLORS[i%4], tally, total, top, leaders, tie:leaders.length > 1, chiefs, winner,
 }
 
 /* =========================================================
